@@ -12,8 +12,11 @@ const ProfileInfo = () => {
   const { user } = useSelector((state) => state.user);
   const navigate = useNavigate();
   return (
-    <div className="m-3">
-      <div className="flex items-center  gap-2" onClick={()=>navigate('/profile')}>
+    <div className="m-3 cursor-pointer">
+      <div
+        className="flex items-center  gap-2"
+        onClick={() => navigate("/profile")}
+      >
         <Avatar className="h-12 w-12 md:w-12 rounded-full overflow-hidden">
           <AvatarImage
             src={user?.img || null}

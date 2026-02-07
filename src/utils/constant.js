@@ -5,6 +5,7 @@ const apiEndPoints = {
   LOGIN_ROUTE: "/api/auth/login",
   GET_USER_INFO_ROUTE: "/api/auth/getuserInfo",
   UPDATE_PROFILE: "/api/auth/update-profile",
+  LOG_OUT : "/api/auth/logout"
 };
 
 export const getApiEndPoint = (endPoint) => {
