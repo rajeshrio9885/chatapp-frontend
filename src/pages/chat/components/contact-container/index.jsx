@@ -1,0 +1,30 @@
+import Title from "../../../../components/Title";
+import React from "react";
+import { BsChatQuoteFill } from "react-icons/bs";
+import ProfileInfo from "./components/ProfileInfo";
+
+const ContactContainer = () => {
+  return (
+    <div className="relative md:w-[35vw] lg:w-[30vw] xl:w-[20vw] bg-[#1b1c24] border-r-2 border-[#2f303b] w-full">
+      <div className="pt-3 text-2xl flex align-center li leading-none gap-1 md:ml-1">
+        <BsChatQuoteFill />
+        <span className="text-purple-500">Super Chatapp</span>
+      </div>
+      <div className="my-5">
+        <div className="flex items-center justify-between pr-10">
+          <Title text="Direct Messages" />
+        </div>
+      </div>
+      <div className="my-5">
+        <div className="flex items-center justify-between pr-10">
+          <Title text="Channels" />
+        </div>
+      </div>
+      <div className="absolute bottom-0 bg-[#1b1c24] border border-r-2 border-[#2f303b] w-full">
+        <ProfileInfo />
+      </div>
+    </div>
+  );
+};
+
+export default ContactContainer;
