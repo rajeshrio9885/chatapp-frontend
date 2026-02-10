@@ -8,26 +8,32 @@ import { getTheme } from "../../../../../utils/utils";
 import React from "react";
 import { useSelector } from "react-redux";
 
-const ProfileInfo = () => {
+const ProfileInfo = ({ isNavigate, contact }) => {
   const { user } = useSelector((state) => state.user);
   const navigate = useNavigate();
+
+  const navigatePrf = () => {
+    if (isNavigate) {
+      navigate("/profile");
+    }
+  };
+
   return (
     <div className="m-3 cursor-pointer">
-      <div
-        className="flex items-center  gap-2"
-        onClick={() => navigate("/profile")}
-      >
+      <div className="flex items-center  gap-2" onClick={navigatePrf}>
         <Avatar className="h-12 w-12 md:w-12 rounded-full overflow-hidden">
           <AvatarImage
-            src={user?.img || null}
+            src={contact?.img || user?.img || null}
             className="w-full h-full object-cover bg-black"
           />
           <AvatarFallback className={`text-lg ${getTheme(user?.color)}`}>
-            {(user.fNm && user.fNm[0].toUpperCase()) ||
+            {(contact?.fNm && contact.fNm[0].toUpperCase()) ||
+              (user.fNm && user.fNm[0].toUpperCase()) ||
+              (contact?.email && contact.email[0].toUpperCase()) ||
               (user.email && user.email[0].toUpperCase())}
           </AvatarFallback>
         </Avatar>
-        <div>{user?.fNm || ""}</div>
+        <div>{contact?.fNm || user?.fNm || ""}</div>
       </div>
     </div>
   );

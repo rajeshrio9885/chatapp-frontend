@@ -8,6 +8,7 @@ import { getApiEndPoint } from "../../../../utils/constant";
 import { apiClient } from "../../../../lib/api-client";
 import { useDispatch } from "react-redux";
 import { setUser } from "../../../../redux/slice/userSlice";
+import NewDM from "./components/NewDM";
 
 const ContactContainer = () => {
   const dispatch = useDispatch();
@@ -35,6 +36,7 @@ const ContactContainer = () => {
       <div className="my-5">
         <div className="flex items-center justify-between pr-10">
           <Title text="Direct Messages" />
+          <NewDM />
         </div>
       </div>
       <div className="my-5">
@@ -44,7 +46,7 @@ const ContactContainer = () => {
       </div>
       <div className="absolute bottom-0 bg-[#1b1c24] border border-r-2 border-[#2f303b] w-full px-2">
         <div className="flex items-center justify-between">
-          <ProfileInfo />
+          <ProfileInfo isNavigate={true} />
           <IoIosLogOut
             className="text-2xl mr-2 cursor-pointer"
             onClick={handleLogout}

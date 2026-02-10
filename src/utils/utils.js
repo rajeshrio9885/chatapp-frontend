@@ -1,4 +1,4 @@
-import animationData from "../assets/lottie-json.json"
+import animationData from "../assets/lottie-json.json";
 
 //check valid by passing regex
 export const isValid = (regex, value) => {
@@ -20,7 +20,17 @@ export const getTheme = (color) => {
 };
 
 export const animationDefaultOption = {
-  loop : true,
-  autoplay:true,
-  animationData
-}
+  loop: true,
+  autoplay: true,
+  animationData,
+};
+
+export const debounce = (fn) => {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      fn.apply(this, args);
+    }, 1000);
+  };
+};
