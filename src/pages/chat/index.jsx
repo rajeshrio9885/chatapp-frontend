@@ -8,6 +8,7 @@ import ChatContainer from "./components/chat-container";
 
 const Chat = () => {
   const { user } = useSelector((state) => state.user);
+  const { chatType } = useSelector((state) => state.contact);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -19,8 +20,7 @@ const Chat = () => {
   return (
     <div className="flex h-screen text-white overflow-hidden">
       <ContactContainer />
-      {/* <EmptyChatContainer /> */}
-      <ChatContainer />
+      {chatType ? <ChatContainer /> : <EmptyChatContainer />}
     </div>
   );
 };

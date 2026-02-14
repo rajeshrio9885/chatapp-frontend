@@ -11,7 +11,7 @@ const EmptyChatContainer = () => {
         height={200}
         options={animationDefaultOption}
       />
-      <h1 className="text-4xl">
+      <h1 className="text-xl md:text-2xl">
         Hi<span className="text-purple-500">! </span>Welcome to{" "}
         <span className="text-purple-500">Super</span> Chat App.
       </h1>

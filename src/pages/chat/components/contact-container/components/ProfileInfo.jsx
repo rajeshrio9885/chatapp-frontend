@@ -33,7 +33,7 @@ const ProfileInfo = ({ isNavigate, contact }) => {
               (user.email && user.email[0].toUpperCase())}
           </AvatarFallback>
         </Avatar>
-        <div className="">
+        <div>
           <div>{contact?.fNm || user?.fNm || ""}</div>
           {contact?.email ? <div>{contact?.email}</div> : ""}
         </div>

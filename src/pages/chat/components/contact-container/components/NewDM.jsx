@@ -22,10 +22,16 @@ import { apiClient } from "../../../../../lib/api-client";
 import { getApiEndPoint } from "../../../../../utils/constant";
 import { toast } from "sonner";
 import ProfileInfo from "./ProfileInfo";
+import { useDispatch } from "react-redux";
+import {
+  setContact,
+  setChatType,
+} from "../../../../../redux/slice/contactSlice";
 
 const NewDM = () => {
   const [openNewContactModal, setOpenNewContactModal] = useState(false);
   const [srchContact, setSrchContact] = useState([]);
+  const dispatch = useDispatch();
 
   const handleSearchContact = async (srchTxt) => {
     try {
@@ -47,6 +53,13 @@ const NewDM = () => {
     }
   };
   const debounceSrch = debounce(handleSearchContact);
+
+  const handleSelectContact = (contact) => {
+    setOpenNewContactModal(false);
+    setSrchContact([]);
+    dispatch(setChatType("mgs"));
+    dispatch(setContact(contact));
+  };
 
   return (
     <>
@@ -79,10 +92,13 @@ const NewDM = () => {
               <div className="p-4">
                 <h4 className="mb-4 text-sm leading-none font-medium">{`Contacts Found ( ${srchContact.length} )`}</h4>
                 {srchContact.map((contact) => (
-                  <React.Fragment key={contact._id}>
+                  <div
+                    key={contact._id}
+                    onClick={() => handleSelectContact(contact)}
+                  >
                     <ProfileInfo contact={contact} />
                     <Separator className="my-2" />
-                  </React.Fragment>
+                  </div>
                 ))}
               </div>
             </ScrollArea>
