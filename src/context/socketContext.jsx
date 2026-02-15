@@ -10,9 +10,10 @@ export const socketContext = createContext();
 export const SocketProvider = ({ children }) => {
   const socket = useRef();
   const { user } = useSelector((state) => state.user);
-  const { slctChatMgs, chatType } = useSelector((state) => state.contact);
+  const { contact, chatType } = useSelector((state) => state.contact);
   const dispatch = useDispatch();
 
+  // Connect socket once when user logs in
   useEffect(() => {
     if (!isEmptyObject(user)) {
       socket.current = io(HOST, {
@@ -26,11 +27,10 @@ export const SocketProvider = ({ children }) => {
       const handleReceiveMgs = (message) => {
         if (
           chatType !== undefined &&
-          slctChatMgs &&
-          (slctChatMgs._id === message.sender?._id ||
-            slctChatMgs._id === message.recipient?._id)
+          contact &&
+          (contact._id === message.sender?._id ||
+            contact._id === message.recipient?._id)
         ) {
-          console.log("rec", message);
           dispatch(addMessage(message));
         }
       };
@@ -41,7 +41,7 @@ export const SocketProvider = ({ children }) => {
         socket.current.disconnect();
       };
     }
-  }, [user,slctChatMgs,chatType]);
+  }, [user, dispatch,contact,chatType]);
 
   return (
     <socketContext.Provider value={socket}>{children}</socketContext.Provider>

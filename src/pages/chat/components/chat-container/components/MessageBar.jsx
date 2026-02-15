@@ -11,16 +11,15 @@ const MessageBar = () => {
   const [isShowEmoji, setIsShowEmoji] = useState(false);
   const emojiRef = useRef();
   const { user } = useSelector((state) => state.user);
-  const { slctChatMgs, chatType } = useSelector((state) => state.contact);
+  const { contact, chatType } = useSelector((state) => state.contact);
   const Socket = useContext(socketContext);
 
   const handleSendMessage = async () => {
     if (chatType === "chat") {
-      console.log("messa",message)
       Socket.current.emit("sendMessage", {
         sender: user._id,
         content: message,
-        recipient: slctChatMgs._id,
+        recipient: contact._id,
         messageType: "text",
         fileUrl: undefined,
       });
