@@ -57,7 +57,7 @@ const NewDM = () => {
   const handleSelectContact = (contact) => {
     setOpenNewContactModal(false);
     setSrchContact([]);
-    dispatch(setChatType("mgs"));
+    dispatch(setChatType("chat"));
     dispatch(setContact(contact));
   };
 

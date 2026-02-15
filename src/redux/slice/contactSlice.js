@@ -22,10 +22,33 @@ const contactSlice = createSlice({
       state.contact = {};
       state.slctChatMgs = [];
     },
+    addMessage: (state, action) => {
+      const selectedChatMessage = state.slctChatMgs;
+      const selectChatType = state.chatType;
+      state.slctChatMgs = [
+        ...selectedChatMessage,
+        {
+          ...action.payload,
+          recipient:
+            selectChatType === "channel"
+              ? action.payload.recipient
+              : action.payload.recipient?._id,
+          sender:
+            selectChatType === "channel"
+              ? action.payload.sender
+              : action.payload.sender?._id,
+        },
+      ];
+    },
   },
 });
 
-export const { setChatType, setContact, setCloseChat, setSlctChatMgs } =
-  contactSlice.actions;
+export const {
+  setChatType,
+  setContact,
+  setCloseChat,
+  setSlctChatMgs,
+  addMessage,
+} = contactSlice.actions;
 
 export default contactSlice.reducer;

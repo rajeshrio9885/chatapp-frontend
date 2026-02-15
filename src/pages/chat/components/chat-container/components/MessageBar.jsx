@@ -1,15 +1,31 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { GrAttachment } from "react-icons/gr";
 import { RiEmojiStickerLine } from "react-icons/ri";
 import { IoSend } from "react-icons/io5";
 import EmojiPicker from "emoji-picker-react";
+import { useSelector } from "react-redux";
+import { socketContext } from "@/context/socketContext";
 
 const MessageBar = () => {
   const [message, setMessage] = useState("");
   const [isShowEmoji, setIsShowEmoji] = useState(false);
   const emojiRef = useRef();
+  const { user } = useSelector((state) => state.user);
+  const { slctChatMgs, chatType } = useSelector((state) => state.contact);
+  const Socket = useContext(socketContext);
 
-  const handleSendMessage = async () => {};
+  const handleSendMessage = async () => {
+    if (chatType === "chat") {
+      console.log("messa",message)
+      Socket.current.emit("sendMessage", {
+        sender: user._id,
+        content: message,
+        recipient: slctChatMgs._id,
+        messageType: "text",
+        fileUrl: undefined,
+      });
+    }
+  };
 
   useEffect(() => {
     function closeEmoji(event) {
@@ -23,8 +39,6 @@ const MessageBar = () => {
       document.removeEventListener("mousedown", closeEmoji);
     };
   }, [emojiRef]);
-
-  console.log(message);
 
   return (
     <div className="h-[10vh] bg-[#1c1d25] flex justify-center items-center px-8 mb-6 gap-6">
@@ -49,7 +63,7 @@ const MessageBar = () => {
           <div className="absolute bottom-16 right-0" ref={emojiRef}>
             <EmojiPicker
               open={isShowEmoji}
-              theme='dark'
+              theme="dark"
               onEmojiClick={(emojiObject) =>
                 setMessage((pre) => pre + emojiObject.emoji)
               }
